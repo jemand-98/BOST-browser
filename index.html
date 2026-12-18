@@ -4,14 +4,40 @@
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="/src/styles.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vela</title>
+    <title>BOST browser</title>
   </head>
   <body class="design-crystal" data-theme="light">
     <div id="app">
-      <!-- ===== Chrome: eine einzeilige Glas-Leiste (SlimBar) ===== -->
+      <!-- ===== Chrome: Tabs oben, Navigation darunter ===== -->
       <header id="chromeBar">
         <div class="chrome-panel" id="chromePanel">
-          <div class="chrome-row">
+          <div class="chrome-top">
+            <div class="tab-strip-wrap">
+              <nav id="tabStrip" class="tab-strip" aria-label="Tabs" data-tauri-drag-region></nav>
+              <button id="newTabBtn" class="new-tab-btn" title="Neuer Tab (Strg+T)" aria-label="Neuer Tab">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <button id="newPrivateBtn" class="new-tab-btn private" title="Neuer Inkognito-Tab (Strg+Umschalt+N)" aria-label="Neuer Inkognito-Tab">
+                <svg viewBox="0 0 24 24"><path d="M12 3l7 2.8V11c0 4.8-3.4 8.2-7 10-3.6-1.8-7-5.2-7-10V5.8L12 3z"/></svg>
+              </button>
+            </div>
+
+            <div class="drag-handle" data-tauri-drag-region aria-hidden="true"></div>
+
+            <div class="window-controls" aria-label="Fenstersteuerung">
+              <button id="winMin" class="icon-btn" title="Minimieren" aria-label="Minimieren">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+              </button>
+              <button id="winMax" class="icon-btn" title="Maximieren / Wiederherstellen" aria-label="Maximieren">
+                <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
+              </button>
+              <button id="winClose" class="icon-btn close" title="Schließen" aria-label="Schließen">
+                <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="chrome-toolbar">
             <div class="nav-actions nav-history">
               <button id="navBack" class="icon-btn" title="Zurück (Alt+←)" aria-label="Zurück">
                 <svg viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
@@ -23,18 +49,6 @@
                 <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
               </button>
             </div>
-
-            <div class="tab-strip-wrap">
-              <nav id="tabStrip" class="tab-strip" aria-label="Tabs" data-tauri-drag-region></nav>
-              <button id="newTabBtn" class="new-tab-btn" title="Neuer Tab (Strg+T)" aria-label="Neuer Tab">
-                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-              </button>
-              <button id="newPrivateBtn" class="new-tab-btn private" title="Neuer Inkognito-Tab (Strg+Umschalt+N)" aria-label="Neuer Inkognito-Tab">
-                <svg viewBox="0 0 24 24"><path d="M12 3l7 2.8V11c0 4.8-3.4 8.2-7 10-3.6-1.8-7-5.2-7-10V5.8L12 3z"/></svg>
-              </button>
-            </div>
-
-            <span class="row-divider" aria-hidden="true"></span>
 
             <div id="addressPill" class="address-pill">
               <button id="lockIcon" class="lock-icon" type="button" title="" aria-label="Adresse kopieren">
@@ -54,7 +68,7 @@
                 aria-expanded="false"
               />
               <button id="zoomLabel" class="zoom-label hidden" title="Zoom zurücksetzen (Strg+0)">100%</button>
-              <button id="bookmarkBtn" class="icon-btn" title="Als Lesezeichen speichern (Strg+D)" aria-label="Lesezeichen speichern">
+              <button id="bookmarkBtn" class="icon-btn" title="Lesezeichen speichern (Strg+D)" aria-label="Lesezeichen speichern">
                 <svg viewBox="0 0 24 24" id="starSvg"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5z"/></svg>
               </button>
               <div id="suggestions" class="suggestions hidden" role="listbox"></div>
@@ -69,24 +83,10 @@
                 <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.3 5.7M4 12V7m0 5h5M12 8v4l3 2"/></svg>
               </button>
               <button id="settingsBtn" class="icon-btn" title="Einstellungen" aria-label="Einstellungen">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
               <button id="menuBtn" class="icon-btn" title="Menü" aria-label="Menü" aria-haspopup="menu" aria-expanded="false">
                 <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
-              </button>
-            </div>
-
-            <div class="drag-handle" data-tauri-drag-region aria-hidden="true"></div>
-
-            <div class="window-controls" aria-label="Fenstersteuerung">
-              <button id="winMin" class="icon-btn" title="Minimieren" aria-label="Minimieren">
-                <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
-              </button>
-              <button id="winMax" class="icon-btn" title="Maximieren / Wiederherstellen" aria-label="Maximieren">
-                <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
-              </button>
-              <button id="winClose" class="icon-btn close" title="Schließen" aria-label="Schließen">
-                <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
               </button>
             </div>
           </div>
@@ -120,6 +120,7 @@
         <div id="internalContent"></div>
       </main>
 
+      <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
       <div id="toast" class="glass-pill toast hidden" role="status" aria-live="polite"></div>
     </div>
     <script type="module" src="/src/main.ts"></script>

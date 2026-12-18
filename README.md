@@ -1,4 +1,4 @@
-# Vela — leichter Liquid-Glass-Browser
+# BOST browser - leichter Liquid-Glass-Browser
 
 Ein minimalistischer Browser für Windows 11, gebaut mit **Tauri v2 + WebView2**.
 Die gesamte Oberfläche („Chrome“) ist schwebendes Liquid Glass über nativen
@@ -19,14 +19,18 @@ WebView2-Seiten. Kein Electron, keine überflüssigen Leisten.
 - **Adressleiste** — URL- oder Such-Eingabe, Vorschläge aus Verlauf &
   Lesezeichen, Schloss-Status (HTTPS/HTTP/Inkognito), Stern für Lesezeichen
 - **Navigation** — Zurück/Vorwärts/Neu laden/Stoppen, Ladefortschbalken
-- **Verlauf & Lesezeichen** — interne Seiten, Favoritenleiste, alles lokal in
-  `%APPDATA%\com.vela.browser\vela-store.json`
+- **Verlauf & Lesezeichen** - interne Seiten, Favoritenleiste, alles lokal in
+  `%APPDATA%\com.bost.browser\bost-store.json` (eine bestehende
+  `com.vela.browser\vela-store.json` wird beim ersten Start automatisch übernommen)
 - **Privatsphäre / Inkognito** — separate Inkognito-Tabs (WebView2-InPrivate):
   kein Verlauf, keine persistierten Cookies; außerdem „Webseiten-Daten löschen“
 - **Downloads** — landen automatisch in `%USERPROFILE%\Downloads`, mit Liste,
   Öffnen und „Im Explorer anzeigen“
 - **Seite suchen** — Strg+F mit Trefferzahl, gelesen aus dem Text der Seite
-- **Zoom** — pro Tab, Strg+Plus/Minus/0, Anzeige in der Adressleiste
+- **Zoom** - pro Tab, Strg+Plus/Minus/0, Anzeige in der Adressleiste
+- **Browser-Skalierung** - in den Einstellungen (Allgemein) lässt sich nur die
+  Browser-Oberfläche von 75 % bis 200 % skalieren; Webseiten und die
+  Windows-Skalierung bleiben unberührt
 - **Popups** (`window.open`) öffnen neue Tabs statt neuer Fenster
 - **Startseite** mit zuletzt besuchten Seiten und gespeicherten Lesezeichen
 
