@@ -12,7 +12,7 @@ WebView2-Seiten. Kein Electron, keine überflüssigen Leisten.
   eigenen Design-Builder in den Einstellungen. Schrift ist Inter Variable im
   Font-Stack direkt hinter SF Pro.
 
-## Features (V1)
+## Features (2.0)
 
 - **Tabs** — erstellen, schließen (auch per Mittelklick), duplizieren, per
   Rechtsklick „andere schließen“, anheften, per Drag & Drop oder
@@ -49,7 +49,7 @@ WebView2-Seiten. Kein Electron, keine überflüssigen Leisten.
   `%USERPROFILE%\Downloads` (Einstellungen, Lesezeichen, Verlauf, Sitzung;
   keine Cookies, Passwörter oder Downloads), Import als „Zusammenführen“ oder
   „Ersetzen“, Lesezeichen-Import aus Chrome/Edge (`Bookmarks`-JSON)
-- **Updates** — optionaler HTTPS-Endpunkt (`{"version":"0.2.0","notes":"…","url":"https://…"}`),
+- **Updates** — optionaler HTTPS-Endpunkt (`{"version":"2.0.0","notes":"…","url":"https://…"}`),
   automatische Prüfung höchstens einmal pro Tag, manueller Check und Öffnen der
   Download-Seite im Standardbrowser
 - **Downloads** — landen automatisch in `%USERPROFILE%\Downloads`, mit Liste,
@@ -70,7 +70,7 @@ WebView2-Seiten. Kein Electron, keine überflüssigen Leisten.
 Standard-Suchmaschine ist DuckDuckGo (kein Tracking), umstellbar in den
 Einstellungen (Google/Bing).
 
-## Was ist neu in V3
+## Was ist neu in 2.0
 
 - **SlimBar** — Tabs, Adressleiste und alle Buttons teilen sich eine 42-px-Zeile
   (gesamt ~65 px inkl. Abständen). Bei wenig Platz schrumpfen Tabs zu Icons,
