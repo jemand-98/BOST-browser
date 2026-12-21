@@ -15,15 +15,43 @@ WebView2-Seiten. Kein Electron, keine überflüssigen Leisten.
 ## Features (V1)
 
 - **Tabs** — erstellen, schließen (auch per Mittelklick), duplizieren, per
-  Rechtsklick „andere schließen“, zuletzt geschlossene Tabs wieder öffnen
+  Rechtsklick „andere schließen“, anheften, per Drag & Drop oder
+  `Strg+Umschalt+Bild↑/↓` verschieben, zuletzt geschlossene Tabs wieder öffnen
+- **Tabs & Leistung** — inaktive Webseiten-Tabs lassen sich per Rechtsklick oder
+  automatisch nach einer einstellbaren Zeit entladen (Standard: aus). Beim
+  Zurückwechseln lädt die Seite neu; Scroll-Position und Formulareingaben gehen
+  dabei verloren. Inkognito-Tabs werden nie automatisch entladen
+- **Session-Restore** — beim Start wahlweise neuer Tab, zuletzt geöffnete Tabs
+  oder feste Startseiten (Einstellungen → Allgemein). Gespeichert werden nur
+  URL, Titel, Zoom, Anheft-Status und interne Seiten; keine Formulardaten,
+  keine Scroll-Position, keine Inkognito-Tabs
 - **Adressleiste** — URL- oder Such-Eingabe, Vorschläge aus Verlauf &
-  Lesezeichen, Schloss-Status (HTTPS/HTTP/Inkognito), Stern für Lesezeichen
+  Lesezeichen, optionale Online-Vorschläge (DuckDuckGo, standardmäßig aus),
+  Schloss-Status (HTTPS/HTTP/Inkognito), Stern für Lesezeichen, eigene
+  Suchmaschinen (HTTPS-Vorlage mit `{query}`) und Kurzbefehle wie
+  `gh suchbegriff` (Einstellungen → Allgemein)
+- **Befehlspalette** — `Strg+K` öffnet eine durchsuchbare Liste aller Befehle
+  (Tabs, Navigation, Einstellungsbereiche, Backup, Updates) und führt auch
+  Adressen, Suchbegriffe und Kurzbefehle aus
 - **Navigation** — Zurück/Vorwärts/Neu laden/Stoppen, Ladefortschbalken
 - **Verlauf & Lesezeichen** - interne Seiten, Favoritenleiste, alles lokal in
   `%APPDATA%\com.bost.browser\bost-store.json` (eine bestehende
   `com.vela.browser\vela-store.json` wird beim ersten Start automatisch übernommen)
 - **Privatsphäre / Inkognito** — separate Inkognito-Tabs (WebView2-InPrivate):
-  kein Verlauf, keine persistierten Cookies; außerdem „Webseiten-Daten löschen“
+  kein Verlauf, keine persistierten Cookies; **HTTPS-First** (optional, hebt
+  eingegebene `http://`-Adressen auf `https://` an, lokale Adressen bleiben
+  unverändert); **Website-Berechtigungen** (Standort, Kamera, Mikrofon,
+  Benachrichtigungen) werden immer blockiert, bis eine Website in den
+  Einstellungen ausdrücklich erlaubt wird; **Browser-Daten löschen** mit
+  Zeitraumwahl für Verlauf und Download-Liste sowie vollständigem Löschen von
+  Website-Daten
+- **Daten & Backup** — Export als `bost-backup-<Zeitstempel>.json` nach
+  `%USERPROFILE%\Downloads` (Einstellungen, Lesezeichen, Verlauf, Sitzung;
+  keine Cookies, Passwörter oder Downloads), Import als „Zusammenführen“ oder
+  „Ersetzen“, Lesezeichen-Import aus Chrome/Edge (`Bookmarks`-JSON)
+- **Updates** — optionaler HTTPS-Endpunkt (`{"version":"0.2.0","notes":"…","url":"https://…"}`),
+  automatische Prüfung höchstens einmal pro Tag, manueller Check und Öffnen der
+  Download-Seite im Standardbrowser
 - **Downloads** — landen automatisch in `%USERPROFILE%\Downloads`, mit Liste,
   Öffnen und „Im Explorer anzeigen“
 - **Seite suchen** — Strg+F mit Trefferzahl, gelesen aus dem Text der Seite
@@ -31,6 +59,11 @@ WebView2-Seiten. Kein Electron, keine überflüssigen Leisten.
 - **Browser-Skalierung** - in den Einstellungen (Allgemein) lässt sich nur die
   Browser-Oberfläche von 75 % bis 200 % skalieren; Webseiten und die
   Windows-Skalierung bleiben unberührt
+- **Website-Darstellung** — optionaler Schalter „Websites an Browser-Design
+  anpassen“ (standardmäßig aktiv). Über WebView2s bevorzugtes Farbschema
+  erhalten Seiten das effektive helle/dunkle BOST-Design; im Systemmodus folgen
+  sie Windows. Gilt nur für Seiten-WebViews (auch Inkognito-Tabs) und nur, wenn
+  die Website `prefers-color-scheme` unterstützt.
 - **Popups** (`window.open`) öffnen neue Tabs statt neuer Fenster
 - **Startseite** mit zuletzt besuchten Seiten und gespeicherten Lesezeichen
 
@@ -62,11 +95,14 @@ Einstellungen (Google/Bing).
 
 | Kürzel | Aktion |
 |---|---|
+| Strg+K | Befehlspalette öffnen/schließen |
 | Strg+T | Neuer Tab |
 | Strg+Umschalt+N | Inkognito-Tab |
 | Strg+W | Tab schließen |
 | Strg+Umschalt+T | Geschlossenen Tab wieder öffnen |
 | Strg+Tab / Strg+Umschalt+Tab | Tab wechseln |
+| Strg+Bild↑ / Strg+Bild↓ | Vorheriger / nächster Tab |
+| Strg+Umschalt+Bild↑ / Bild↓ | Tab nach links / rechts verschieben |
 | Strg+L | Adressleiste fokussieren |
 | Strg+F | Seite durchsuchen |
 | Strg+D | Lesezeichen umschalten |
@@ -127,10 +163,16 @@ Die fertigen Installer liegen nach dem Build in
   Die Aktion wird in Rust gegen eine Allowlist geprüft.
 - Externe Seiten haben keinen Zugriff auf Dateien, Verlauf oder Einstellungen.
 
-## Bekannte Grenzen (Stand V3)
+## Bekannte Grenzen (Stand V4)
 
-- Kein Session-Restore nach einem Absturz (geplante V1.1-Funktion,
-  „Sitzung wiederherstellen“).
+- Session-Restore stellt URL, Titel, Zoom, Anheft-Status und interne Seiten
+  wieder her — keine Formulardaten, keine Scroll-Position und keine
+  Inkognito-Tabs. Entladene Tabs laden beim Zurückwechseln neu.
+- Die Update-Prüfung vergleicht nur Versionen gegen einen von dir gesetzten
+  HTTPS-Endpunkt und öffnet die Download-Seite; sie installiert keine Pakete
+  selbst.
+- HTTPS-First hebt nur eingegebene `http://`-Adressen an; es gibt keinen
+  Zwischenfall-Dialog, wenn eine Seite kein HTTPS anbietet.
 - Das eigene Rechtsklick-Menü gilt für die Chrome-UI (Tabs, Leiste,
   interne Seiten). Das Kontextmenü *innerhalb* einer Webseite ist das
   Standardverhalten von WebView2.

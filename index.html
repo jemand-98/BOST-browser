@@ -113,6 +113,14 @@
 
         <div id="menuPopup" class="glass-panel sheet menu-popup hidden" role="menu"></div>
         <div id="contextPopup" class="glass-panel sheet context-popup hidden" role="menu"></div>
+        <div id="commandPalette" class="glass-panel sheet command-palette hidden" role="dialog" aria-label="Befehlspalette">
+          <div class="command-input-row">
+            <svg viewBox="0 0 24 24" class="command-icon" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="commandInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Befehl suchen oder Adresse eingeben …" aria-label="Befehl suchen" role="combobox" aria-controls="commandList" aria-expanded="true" />
+            <kbd>Esc</kbd>
+          </div>
+          <div id="commandList" class="command-list" role="listbox"></div>
+        </div>
       </header>
 
       <!-- ===== Interne Seiten (Start / Verlauf / Lesezeichen / Downloads / Einstellungen) ===== -->
@@ -122,6 +130,28 @@
 
       <div id="tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
       <div id="toast" class="glass-pill toast hidden" role="status" aria-live="polite"></div>
+
+      <div id="clearDataModal" class="modal-backdrop hidden">
+        <div class="glass-panel modal-card" role="dialog" aria-modal="true" aria-labelledby="clearDataTitle">
+          <h2 id="clearDataTitle">Browser-Daten löschen</h2>
+          <p class="modal-desc">Wähle, was entfernt werden soll. Gelöschte Verläufe und Download-Einträge lassen sich nicht wiederherstellen.</p>
+          <label class="modal-field"><span>Zeitraum</span>
+            <select id="clearRange">
+              <option value="hour">Letzte Stunde</option>
+              <option value="day">Letzte 24 Stunden</option>
+              <option value="week">Letzte 7 Tage</option>
+              <option value="all">Gesamter Zeitraum</option>
+            </select>
+          </label>
+          <label class="check-row"><input type="checkbox" id="clearHistoryChk" checked /><span><strong>Verlauf</strong><small>Besuchte Seiten im gewählten Zeitraum</small></span></label>
+          <label class="check-row"><input type="checkbox" id="clearDownloadsChk" checked /><span><strong>Download-Liste</strong><small>Abgeschlossene Einträge im gewählten Zeitraum; Dateien bleiben erhalten</small></span></label>
+          <label class="check-row"><input type="checkbox" id="clearSiteDataChk" /><span><strong>Website-Daten</strong><small>Cookies, lokaler Speicher und Cache aller geöffneten Seiten – immer vollständig</small></span></label>
+          <div class="modal-actions">
+            <button class="glass-btn" id="clearCancelBtn" type="button">Abbrechen</button>
+            <button class="glass-btn danger" id="clearConfirmBtn" type="button">Jetzt löschen</button>
+          </div>
+        </div>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
